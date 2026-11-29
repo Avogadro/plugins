@@ -212,4 +212,4 @@ git.commit = "6ace62c204dae89d1edceb4158bd391ca8a9fc79"
 
 [xsf-parser]
 git.repo = "https://github.com/brockdyer03/avo_xsf_parser"
-git.commit = "a0652d871e639bf8342fb11aa2fbd7280f3c682a"
+git.commit = "3c0232a790c09e5e9ca93cbbc7cd5ddc1a8eb84f"
