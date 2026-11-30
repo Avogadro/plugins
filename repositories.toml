@@ -209,3 +209,7 @@ git.commit = "b2ee4d8eea4c2ce2a6f48280c9635f84bbdc576e"
 [so3lr]
 git.repo = "https://github.com/ghutchis/avogadro-so3lr"
 git.commit = "6ace62c204dae89d1edceb4158bd391ca8a9fc79"
+
+[xsf-parser]
+git.repo = "https://github.com/brockdyer03/avo_xsf_parser"
+git.commit = "037942c03c64e2a497af9f0ce81a8be2b8c969be"
