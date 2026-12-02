@@ -1,0 +1,326 @@
+{
+    "$defs": {
+        "CustomFormat": {
+            "properties": {
+                "foreground": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "maximum": 255,
+                                "minimum": 0,
+                                "type": "integer"
+                            },
+                            "maxItems": 3,
+                            "minItems": 3,
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "3 integers 0-255 representing R, G, and B values",
+                    "examples": [
+                        [
+                            50,
+                            205,
+                            50
+                        ]
+                    ],
+                    "title": "Foreground"
+                },
+                "background": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "maximum": 255,
+                                "minimum": 0,
+                                "type": "integer"
+                            },
+                            "maxItems": 3,
+                            "minItems": 3,
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "3 integers 0-255 representing R, G, and B values",
+                    "examples": [
+                        [
+                            0,
+                            255,
+                            0
+                        ]
+                    ],
+                    "title": "Background"
+                },
+                "attributes": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "enum": [
+                                    "bold",
+                                    "italic",
+                                    "underline"
+                                ],
+                                "type": "string"
+                            },
+                            "maxItems": 3,
+                            "minItems": 0,
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Additional text attributes to add to the matched text",
+                    "examples": [
+                        [
+                            "bold",
+                            "italic"
+                        ],
+                        [
+                            "italic",
+                            "underline"
+                        ]
+                    ],
+                    "title": "Attributes"
+                },
+                "family": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Font family name. Note that this may break if your font is not available on another OS",
+                    "title": "Family"
+                }
+            },
+            "title": "CustomFormat",
+            "type": "object"
+        },
+        "HighlightRule": {
+            "properties": {
+                "format": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PresetFormat"
+                        },
+                        {
+                            "$ref": "#/$defs/CustomFormat"
+                        }
+                    ],
+                    "examples": [
+                        {
+                            "preset": "keyword"
+                        },
+                        {
+                            "attributes": [
+                                "bold",
+                                "italic"
+                            ],
+                            "background": null,
+                            "family": "Arial",
+                            "foreground": [
+                                50,
+                                205,
+                                50
+                            ]
+                        }
+                    ],
+                    "title": "Format"
+                },
+                "patterns": {
+                    "items": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/RegexpRule"
+                            },
+                            {
+                                "$ref": "#/$defs/WildcardRule"
+                            },
+                            {
+                                "$ref": "#/$defs/StringRule"
+                            }
+                        ]
+                    },
+                    "title": "Patterns",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "format",
+                "patterns"
+            ],
+            "title": "HighlightRule",
+            "type": "object"
+        },
+        "HighlightStyle": {
+            "properties": {
+                "rules": {
+                    "description": "List of rules for the given highlight style",
+                    "examples": [
+                        {
+                            "format": {
+                                "preset": "keyword"
+                            },
+                            "patterns": [
+                                {
+                                    "caseSensitive": false,
+                                    "regexp": "\\b(DEFGRID[123]{1})\\s"
+                                },
+                                {
+                                    "caseSensitive": false,
+                                    "regexp": "\\b(PrintMOs)\\s"
+                                },
+                                {
+                                    "caseSensitive": false,
+                                    "regexp": "\\b(PrintBasis)\\s"
+                                }
+                            ]
+                        },
+                        {
+                            "format": {
+                                "preset": "num_literal"
+                            },
+                            "patterns": [
+                                {
+                                    "caseSensitive": true,
+                                    "regexp": "\\s([-\\+]?[\\.0-9]+(?:[eEdD][-\\+]?[\\.0-9]+)?)\\b"
+                                }
+                            ]
+                        }
+                    ],
+                    "items": {
+                        "$ref": "#/$defs/HighlightRule"
+                    },
+                    "title": "Rules",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "rules"
+            ],
+            "title": "HighlightStyle",
+            "type": "object"
+        },
+        "PresetFormat": {
+            "properties": {
+                "preset": {
+                    "anyOf": [
+                        {
+                            "enum": [
+                                "title",
+                                "keyword",
+                                "property",
+                                "num_literal",
+                                "str_literal",
+                                "comment",
+                                "method",
+                                "basis",
+                                "block"
+                            ],
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "One of the existing presets for coloring.",
+                    "title": "Preset"
+                }
+            },
+            "title": "PresetFormat",
+            "type": "object"
+        },
+        "RegexpRule": {
+            "properties": {
+                "caseSensitive": {
+                    "default": true,
+                    "description": "Make the pattern match case-sensitively.",
+                    "title": "Casesensitive",
+                    "type": "boolean"
+                },
+                "regexp": {
+                    "description": "Regular expression.",
+                    "examples": [
+                        "\\b(STO-[0-9]*G)\\s",
+                        "\\s([-\\+]?[\\.0-9]+(?:[eEdD][-\\+]?[\\.0-9]+)?)\\b"
+                    ],
+                    "format": "regex",
+                    "title": "Regexp",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "regexp"
+            ],
+            "title": "RegexpRule",
+            "type": "object"
+        },
+        "StringRule": {
+            "properties": {
+                "caseSensitive": {
+                    "default": true,
+                    "description": "Make the pattern match case-sensitively.",
+                    "title": "Casesensitive",
+                    "type": "boolean"
+                },
+                "string": {
+                    "description": "A string literal.",
+                    "examples": [
+                        "def2-TZVPPD",
+                        "wB97M-V"
+                    ],
+                    "title": "String",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "string"
+            ],
+            "title": "StringRule",
+            "type": "object"
+        },
+        "WildcardRule": {
+            "properties": {
+                "caseSensitive": {
+                    "default": true,
+                    "description": "Make the pattern match case-sensitively.",
+                    "title": "Casesensitive",
+                    "type": "boolean"
+                },
+                "wildcard": {
+                    "description": "Unix-style glob pattern.",
+                    "examples": [
+                        "CPCM(*)",
+                        "wB97X*"
+                    ],
+                    "title": "Wildcard",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "wildcard"
+            ],
+            "title": "WildcardRule",
+            "type": "object"
+        }
+    },
+    "additionalProperties": {
+        "$ref": "#/$defs/HighlightStyle"
+    },
+    "title": "RootModel[dict[Union[Literal['default'], str], HighlightStyle]]",
+    "type": "object",
+    "x-tombi-string-formats": [
+        "regex"
+    ]
+}
