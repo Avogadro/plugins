@@ -172,7 +172,7 @@ git.commit = "59fa4a2700333b01cc72fc84a3c9f223b0336f18"
 
 [orthonym]
 git.repo = "https://github.com/ghutchis/avogadro-orthonym"
-git.commit = "89392465e8f43c6b6241ff7dc90c94fe555cec2d"
+git.commit = "bbec22c2a9e33eb768a91a70f1315c2f246726ff"
 
 [mitsuba]
 git.repo = "https://github.com/ghutchis/avogadro-mitsuba"
