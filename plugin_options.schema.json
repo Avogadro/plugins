@@ -1,0 +1,1587 @@
+{
+    "$defs": {
+        "BooleanEntry": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "type": {
+                    "const": "boolean",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "defaults": {
+                    "description": "List of default values. Sets the length of the row/column",
+                    "items": {
+                        "type": "boolean"
+                    },
+                    "title": "Defaults",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "type",
+                "defaults"
+            ],
+            "title": "BooleanEntry",
+            "type": "object"
+        },
+        "BooleanWidget": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "tab": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The tab that the widget goes in. Required if `tabs` is provided.",
+                    "title": "Tab"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "hide": {
+                    "default": false,
+                    "description": "Toggle hiding the widget.",
+                    "title": "Hide",
+                    "type": "boolean"
+                },
+                "type": {
+                    "const": "boolean",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "default": {
+                    "type": "boolean",
+                    "default": false,
+                    "title": "Default"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "title": "BooleanWidget",
+            "type": "object"
+        },
+        "EditableTableWidget": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "tab": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The tab that the widget goes in. Required if `tabs` is provided.",
+                    "title": "Tab"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "hide": {
+                    "default": false,
+                    "description": "Toggle hiding the widget.",
+                    "title": "Hide",
+                    "type": "boolean"
+                },
+                "type": {
+                    "const": "editableTable",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "columns": {
+                    "anyOf": [
+                        {
+                            "additionalProperties": {
+                                "discriminator": {
+                                    "mapping": {
+                                        "boolean": "#/$defs/BooleanEntry",
+                                        "filePath": "#/$defs/FilepathEntry",
+                                        "float": "#/$defs/FloatEntry",
+                                        "integer": "#/$defs/IntegerEntry",
+                                        "string": "#/$defs/StringEntry",
+                                        "stringList": "#/$defs/StringListEntry"
+                                    },
+                                    "propertyName": "type"
+                                },
+                                "oneOf": [
+                                    {
+                                        "$ref": "#/$defs/StringEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/StringListEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/IntegerEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/FloatEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/BooleanEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/FilepathEntry"
+                                    }
+                                ]
+                            },
+                            "type": "object"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Columns of the table",
+                    "title": "Columns"
+                },
+                "rows": {
+                    "anyOf": [
+                        {
+                            "additionalProperties": {
+                                "discriminator": {
+                                    "mapping": {
+                                        "boolean": "#/$defs/BooleanEntry",
+                                        "filePath": "#/$defs/FilepathEntry",
+                                        "float": "#/$defs/FloatEntry",
+                                        "integer": "#/$defs/IntegerEntry",
+                                        "string": "#/$defs/StringEntry",
+                                        "stringList": "#/$defs/StringListEntry"
+                                    },
+                                    "propertyName": "type"
+                                },
+                                "oneOf": [
+                                    {
+                                        "$ref": "#/$defs/StringEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/StringListEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/IntegerEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/FloatEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/BooleanEntry"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/FilepathEntry"
+                                    }
+                                ]
+                            },
+                            "type": "object"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Rows of the table",
+                    "title": "Rows"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "title": "EditableTableWidget",
+            "type": "object"
+        },
+        "FilepathEntry": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "type": {
+                    "const": "filePath",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "defaults": {
+                    "description": "List of default values. Sets the length of the row/column",
+                    "items": {
+                        "type": "string"
+                    },
+                    "title": "Defaults",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "type",
+                "defaults"
+            ],
+            "title": "FilepathEntry",
+            "type": "object"
+        },
+        "FilepathWidget": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "tab": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The tab that the widget goes in. Required if `tabs` is provided.",
+                    "title": "Tab"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "hide": {
+                    "default": false,
+                    "description": "Toggle hiding the widget.",
+                    "title": "Hide",
+                    "type": "boolean"
+                },
+                "type": {
+                    "const": "filePath",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "default": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "title": "Default"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "title": "FilepathWidget",
+            "type": "object"
+        },
+        "FloatEntry": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "type": {
+                    "const": "float",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "maximum": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Maximum value for the spinbox",
+                    "title": "Maximum"
+                },
+                "minimum": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Minimum value for the spinbox",
+                    "title": "Minimum"
+                },
+                "precision": {
+                    "default": 2,
+                    "description": "Number of digits after the decimal point",
+                    "title": "Precision",
+                    "type": "integer"
+                },
+                "prefix": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display before the number",
+                    "title": "Prefix"
+                },
+                "suffix": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display after the number",
+                    "title": "Suffix"
+                },
+                "defaults": {
+                    "description": "List of default values. Sets the length of the row/column",
+                    "items": {
+                        "type": "number"
+                    },
+                    "title": "Defaults",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "type",
+                "defaults"
+            ],
+            "title": "FloatEntry",
+            "type": "object"
+        },
+        "FloatWidget": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "tab": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The tab that the widget goes in. Required if `tabs` is provided.",
+                    "title": "Tab"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "hide": {
+                    "default": false,
+                    "description": "Toggle hiding the widget.",
+                    "title": "Hide",
+                    "type": "boolean"
+                },
+                "type": {
+                    "const": "float",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "maximum": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Maximum value for the spinbox",
+                    "title": "Maximum"
+                },
+                "minimum": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Minimum value for the spinbox",
+                    "title": "Minimum"
+                },
+                "precision": {
+                    "default": 2,
+                    "description": "Number of digits after the decimal point",
+                    "title": "Precision",
+                    "type": "integer"
+                },
+                "prefix": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display before the number",
+                    "title": "Prefix"
+                },
+                "suffix": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display after the number",
+                    "title": "Suffix"
+                },
+                "default": {
+                    "type": "number",
+                    "default": 0.0,
+                    "title": "Default"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "title": "FloatWidget",
+            "type": "object"
+        },
+        "IntegerEntry": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "type": {
+                    "const": "integer",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "maximum": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Maximum value for the spinbox",
+                    "title": "Maximum"
+                },
+                "minimum": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Minimum value for the spinbox",
+                    "title": "Minimum"
+                },
+                "prefix": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display before the number",
+                    "title": "Prefix"
+                },
+                "suffix": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display after the number",
+                    "title": "Suffix"
+                },
+                "defaults": {
+                    "description": "List of default values. Sets the length of the row/column",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "title": "Defaults",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "type",
+                "defaults"
+            ],
+            "title": "IntegerEntry",
+            "type": "object"
+        },
+        "IntegerWidget": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "tab": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The tab that the widget goes in. Required if `tabs` is provided.",
+                    "title": "Tab"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "hide": {
+                    "default": false,
+                    "description": "Toggle hiding the widget.",
+                    "title": "Hide",
+                    "type": "boolean"
+                },
+                "type": {
+                    "const": "integer",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "maximum": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Maximum value for the spinbox",
+                    "title": "Maximum"
+                },
+                "minimum": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Minimum value for the spinbox",
+                    "title": "Minimum"
+                },
+                "prefix": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display before the number",
+                    "title": "Prefix"
+                },
+                "suffix": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display after the number",
+                    "title": "Suffix"
+                },
+                "default": {
+                    "type": "integer",
+                    "default": 0,
+                    "title": "Default"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "title": "IntegerWidget",
+            "type": "object"
+        },
+        "StringEntry": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "type": {
+                    "const": "string",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "placeholderText": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Example text for users to see.",
+                    "title": "Placeholdertext"
+                },
+                "defaults": {
+                    "description": "List of default values. Sets the length of the row/column",
+                    "items": {
+                        "type": "string"
+                    },
+                    "title": "Defaults",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "type",
+                "defaults"
+            ],
+            "title": "StringEntry",
+            "type": "object"
+        },
+        "StringListEntry": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "type": {
+                    "const": "stringList",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "values": {
+                    "description": "List of values in the dropdown",
+                    "items": {
+                        "type": "string"
+                    },
+                    "title": "Values",
+                    "type": "array"
+                },
+                "defaults": {
+                    "description": "List of default values. Sets the length of the row/column",
+                    "items": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "integer"
+                            }
+                        ]
+                    },
+                    "title": "Defaults",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "type",
+                "values",
+                "defaults"
+            ],
+            "title": "StringListEntry",
+            "type": "object"
+        },
+        "StringListWidget": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "tab": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The tab that the widget goes in. Required if `tabs` is provided.",
+                    "title": "Tab"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "hide": {
+                    "default": false,
+                    "description": "Toggle hiding the widget.",
+                    "title": "Hide",
+                    "type": "boolean"
+                },
+                "type": {
+                    "const": "stringList",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "values": {
+                    "description": "List of values in the dropdown",
+                    "items": {
+                        "type": "string"
+                    },
+                    "title": "Values",
+                    "type": "array"
+                },
+                "default": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "string"
+                        }
+                    ],
+                    "default": 0,
+                    "description": "Index of the default value in the `values` list, or the default value as a string",
+                    "title": "Default"
+                }
+            },
+            "required": [
+                "type",
+                "values"
+            ],
+            "title": "StringListWidget",
+            "type": "object"
+        },
+        "StringWidget": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "tab": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The tab that the widget goes in. Required if `tabs` is provided.",
+                    "title": "Tab"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "hide": {
+                    "default": false,
+                    "description": "Toggle hiding the widget.",
+                    "title": "Hide",
+                    "type": "boolean"
+                },
+                "type": {
+                    "const": "string",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "placeholderText": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Example text for users to see.",
+                    "title": "Placeholdertext"
+                },
+                "default": {
+                    "type": "string",
+                    "default": "",
+                    "title": "Default"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "title": "StringWidget",
+            "type": "object"
+        },
+        "TableWidget": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "tab": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The tab that the widget goes in. Required if `tabs` is provided.",
+                    "title": "Tab"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "hide": {
+                    "default": false,
+                    "description": "Toggle hiding the widget.",
+                    "title": "Hide",
+                    "type": "boolean"
+                },
+                "type": {
+                    "const": "table",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "headers": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "List of column headers",
+                    "title": "Headers"
+                },
+                "delimiter": {
+                    "default": "\t",
+                    "description": "Delimiter for the return value and `defaults` input",
+                    "title": "Delimiter",
+                    "type": "string"
+                },
+                "selectable": {
+                    "default": false,
+                    "description": "Toggle selecting rows of the table instead of just cells",
+                    "title": "Selectable",
+                    "type": "boolean"
+                },
+                "sortable": {
+                    "default": false,
+                    "description": "Toggle sorting of outputs from table",
+                    "title": "Sortable",
+                    "type": "boolean"
+                },
+                "rows": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Row-wise input of table values",
+                    "title": "Rows"
+                },
+                "columns": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Column-wise input of table values",
+                    "title": "Columns"
+                },
+                "default": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Row-wise delimited string of defaults",
+                    "title": "Default"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "title": "TableWidget",
+            "type": "object"
+        },
+        "TextWidget": {
+            "properties": {
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Label for the widget",
+                    "title": "Label"
+                },
+                "tab": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The tab that the widget goes in. Required if `tabs` is provided.",
+                    "title": "Tab"
+                },
+                "order": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The order of the widget relative to other widgets. Zero is the first.",
+                    "title": "Order"
+                },
+                "toolTip": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Text to display when the user hovers over the widget",
+                    "title": "Tooltip"
+                },
+                "hide": {
+                    "default": false,
+                    "description": "Toggle hiding the widget.",
+                    "title": "Hide",
+                    "type": "boolean"
+                },
+                "type": {
+                    "const": "text",
+                    "title": "Type",
+                    "type": "string"
+                },
+                "default": {
+                    "type": "string",
+                    "default": "",
+                    "title": "Default"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "title": "TextWidget",
+            "type": "object"
+        }
+    },
+    "additionalProperties": {
+        "discriminator": {
+            "mapping": {
+                "boolean": "#/$defs/BooleanWidget",
+                "editableTable": "#/$defs/EditableTableWidget",
+                "filePath": "#/$defs/FilepathWidget",
+                "float": "#/$defs/FloatWidget",
+                "integer": "#/$defs/IntegerWidget",
+                "string": "#/$defs/StringWidget",
+                "stringList": "#/$defs/StringListWidget",
+                "table": "#/$defs/TableWidget",
+                "text": "#/$defs/TextWidget"
+            },
+            "propertyName": "type"
+        },
+        "oneOf": [
+            {
+                "$ref": "#/$defs/TextWidget"
+            },
+            {
+                "$ref": "#/$defs/StringWidget"
+            },
+            {
+                "$ref": "#/$defs/StringListWidget"
+            },
+            {
+                "$ref": "#/$defs/IntegerWidget"
+            },
+            {
+                "$ref": "#/$defs/FloatWidget"
+            },
+            {
+                "$ref": "#/$defs/BooleanWidget"
+            },
+            {
+                "$ref": "#/$defs/FilepathWidget"
+            },
+            {
+                "$ref": "#/$defs/TableWidget"
+            },
+            {
+                "$ref": "#/$defs/EditableTableWidget"
+            }
+        ]
+    },
+    "properties": {
+        "tabs": {
+            "anyOf": [
+                {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "default": null,
+            "description": "List of tab names. If provided, `tab` entry is required on all widgets.",
+            "title": "Tabs"
+        }
+    },
+    "title": "PluginOptions",
+    "type": "object"
+}
