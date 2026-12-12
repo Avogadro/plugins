@@ -180,7 +180,7 @@ git.commit = "e34735bf1336d2e1296873ee25d72aaa4ede21c5"
 
 [ferric]
 git.repo = "https://github.com/mgoldey/avogadro-ferric.git"
-git.commit = "68032ef162b430c594b708c45b7bd95b7ea7201a"
+git.commit = "26af3d2a9d574ee64d57d8bc43a45dfb57360fc2"
 
 [nanoparticle]
 git.repo = "https://github.com/ghutchis/avogadro-nanoparticle"
