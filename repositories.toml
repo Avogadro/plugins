@@ -217,3 +217,7 @@ git.commit = "037942c03c64e2a497af9f0ce81a8be2b8c969be"
 [upet]
 git.repo = "https://github.com/ghutchis/avogadro-upet"
 git.commit = "987f48f9b375a8c608a1cf21d7d93d937a53a24d"
+
+[surff]
+git.repo = "https://github.com/ghutchis/avogadro-surff"
+git.commit = "69d3714f93374a23386eff860091e471c74e6dbe"
