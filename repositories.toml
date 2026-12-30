@@ -221,3 +221,7 @@ git.commit = "987f48f9b375a8c608a1cf21d7d93d937a53a24d"
 [surff]
 git.repo = "https://github.com/ghutchis/avogadro-surff"
 git.commit = "69d3714f93374a23386eff860091e471c74e6dbe"
+
+[openff]
+git.repo = "https://github.com/ghutchis/avogadro-openff"
+git.commit = "ca57d79e22c65620cc7b3ccae37e5c3e574e18b0"
