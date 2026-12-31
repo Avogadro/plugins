@@ -225,3 +225,7 @@ git.commit = "69d3714f93374a23386eff860091e471c74e6dbe"
 [openff]
 git.repo = "https://github.com/ghutchis/avogadro-openff"
 git.commit = "ca57d79e22c65620cc7b3ccae37e5c3e574e18b0"
+
+[webmo]
+git.repo = "https://github.com/ghutchis/avogadro-webmo"
+git.commit = "305ec28d71e69c9c1f7d464d3f3417d0ab25d5be"
